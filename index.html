@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lantern Library</title>
+<meta name="claude:search" content="A concept website for a fictional NGO running free evening libraries for children. It has a lantern-filled night sky, a clickable bookshelf of programmes, an about section and a volunteer form.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#1b1650;--deep:#110e36;--gold:#ffc857;--rose:#ff7a8a;--mint:#6fe0c1;--paper:#fff4dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--deep);color:var(--paper);font:17px/1.65 Nunito,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:12}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,8vw,5.4rem)}h2{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--deep);display:flex;flex-wrap:wrap;gap:8px 22px;padding:15px 6vw}
+nav b{margin-right:auto;color:var(--gold);font:600 1.3rem Fraunces,serif}
+a{color:inherit;text-decoration:none}
+section{padding:72px 6vw;text-align:center}
+p{max-width:58ch;margin-inline:auto}
+.hero{position:relative;overflow:hidden;padding:110px 6vw 180px;background:radial-gradient(circle at 15% 20%,#fff 1px,transparent 2px) 0 0/130px 110px,linear-gradient(var(--deep),var(--night) 55%,#7b3f8c 85%,var(--rose))}
+.hero>*{position:relative;z-index:1}
+.lamp{position:absolute;z-index:0;width:34px;height:46px;border-radius:45% 45% 25% 25%;background:linear-gradient(#ffe6a3,#ff9f43);box-shadow:0 0 40px 14px #ffb34766;animation:float 6s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-35px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.lamp{animation:none}}
+.btn{display:inline-block;border:0;border-radius:40px;background:var(--gold);color:var(--deep);padding:13px 28px;font:700 1rem Nunito,sans-serif;cursor:pointer}
+.about{background:var(--paper);color:var(--night)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;max-width:1000px;margin:36px auto 0}
+.steps div{background:#fff;border-radius:120px 120px 16px 16px;padding:50px 24px 24px;border-top:8px solid var(--rose)}
+.shelf{display:flex;justify-content:center;align-items:flex-end;gap:10px;border-bottom:14px solid #9a5b3c;max-width:620px;margin:30px auto}
+.book{writing-mode:vertical-rl;width:clamp(58px,15vw,90px);height:250px;border:0;border-radius:8px 8px 0 0;color:var(--deep);font:600 1.15rem Fraunces,serif;cursor:pointer;transition:transform .25s}
+.book:nth-child(2){height:290px}.book:nth-child(3){height:230px}.book:nth-child(4){height:270px}
+.book[aria-pressed=true]{transform:translateY(-22px);box-shadow:0 0 30px #ffc85799}
+#info{min-height:6em;font-size:1.15rem}
+.join{background:var(--night)}
+form{display:grid;gap:12px;max-width:420px;margin:auto}
+input{width:100%;padding:13px 18px;border-radius:30px;border:2px solid #7168b8;background:var(--deep);color:var(--paper);font:inherit}
+footer{padding:28px 6vw;text-align:center;font-size:.9rem}
+</style>
+</head>
+<body>
+<nav><b>Lantern Library</b><a href="#home">Home</a><a href="#about">About</a><a href="#services">Programmes</a><a href="#join">Join us</a></nav>
+<section class="hero" id="home">
+<i class="lamp" style="left:8%;top:22%"></i><i class="lamp" style="right:10%;top:14%;animation-delay:-2s"></i><i class="lamp" style="left:18%;bottom:8%;animation-delay:-4s"></i><i class="lamp" style="right:22%;bottom:12%;animation-delay:-1s"></i>
+<h1>Every child deserves<br>a light to read by</h1>
+<p>Free evening libraries where children can read, learn and dream after school.</p>
+<a class="btn" href="#services">Explore our programmes</a>
+</section>
+<section class="about" id="about">
+<h2>About us</h2>
+<p>Many children have no quiet, well-lit place to study. We turn spare rooms and community halls into warm reading spaces run by local volunteers.</p>
+<div class="steps">
+<div><h3>Our mission</h3><p>Give every child free access to books and a safe place to learn.</p></div>
+<div><h3>Our vision</h3><p>Neighbourhoods where curiosity stays awake after sunset.</p></div>
+<div><h3>Our promise</h3><p>Free entry, kind mentors and no child turned away for money.</p></div>
+</div>
+</section>
+<section id="services">
+<h2>Pick a book, see a programme</h2>
+<div class="shelf">
+<button class="book" style="background:var(--gold)" aria-pressed="true" data-t="Story evenings: volunteers read aloud, then children retell and act out the stories.">Stories</button>
+<button class="book" style="background:var(--mint)" aria-pressed="false" data-t="Homework help: patient mentors support children with maths, science and languages.">Homework</button>
+<button class="book" style="background:var(--rose)" aria-pressed="false" data-t="Digital basics: children learn typing, safe internet use and simple creative tools.">Computers</button>
+<button class="book" style="background:#b7a6ff" aria-pressed="false" data-t="Book donation drives: families and schools share books so every shelf keeps growing.">Donations</button>
+</div>
+<p id="info" aria-live="polite">Story evenings: volunteers read aloud, then children retell and act out the stories.</p>
+</section>
+<section class="join" id="join">
+<h2>Light a lantern with us</h2>
+<p>Teach, read or donate books. An hour a week helps.</p>
+<form id="f"><input required aria-label="Your name" placeholder="Your name"><input type="email" required aria-label="Email" placeholder="Email address"><button class="btn">Become a volunteer</button></form>
+<p id="msg" role="status"></p>
+</section>
+<footer>Lantern Library is a fictional NGO created as a website design project. The volunteer form is a demo.</footer>
+<script>
+const books=document.querySelectorAll('.book');
+books.forEach(b=>b.onclick=()=>{books.forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('info').textContent=b.dataset.t});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('msg').textContent='Thank you! This is a demo, so your details were not sent or saved.';e.target.reset()};
+</script>
+</body>
+</html>
